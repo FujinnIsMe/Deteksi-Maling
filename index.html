@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Smart Security System</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  width: 360px;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #1e3c72;
+}
+
+.status {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.safe {
+  background: #e0f7e9;
+  color: #1b8a5a;
+}
+
+.alert {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  width: 48%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.arm {
+  background: #27ae60;
+  color: white;
+}
+
+.arm:hover {
+  background: #219150;
+}
+
+.disarm {
+  background: #e74c3c;
+  color: white;
+}
+
+.disarm:hover {
+  background: #c0392b;
+}
+
+.footer {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🔐 Smart Security</h2>
+
+  <div id="status" class="status safe">
+    Memuat status...
+  </div>
+
+  <div class="buttons">
+    <button class="arm" onclick="arm()">ARM</button>
+    <button class="disarm" onclick="disarm()">DISARM</button>
+  </div>
+
+  <div class="footer">
+    IoT Monitoring via LoRaWAN
+  </div>
+</div>
+
+<script>
+function arm() {
+  fetch('arm.php')
+    .then(res => res.text())
+    .then(msg => alert(msg));
+}
+
+function disarm() {
+  fetch('disarm.php')
+    .then(res => res.text())
+    .then(msg => alert(msg));
+}
+
+function loadStatus() {
+  fetch('status.php')
+    .then(res => res.text())
+    .then(data => {
+      const statusDiv = document.getElementById('status');
+
+      if (data.includes("ada")) {
+        statusDiv.className = "status alert";
+        statusDiv.innerText = "⚠️ GERAKAN TERDETEKSI";
+      } else {
+        statusDiv.className = "status safe";
+        statusDiv.innerText = "✅ AMAN";
+      }
+    });
+}
+
+setInterval(loadStatus, 3000);
+loadStatus();
+</script>
+
+</body>
+</html>
